@@ -37,6 +37,8 @@ Where another dependency still takes the original, the root package also sets a 
 swift package config set-mirror --original https://github.com/sindresorhus/Percentage --mirror https://github.com/rule-forks/sindresorhus-Percentage
 ```
 
+On Apple platforms a mirror helps only where the package that takes the original declares version 27 too: SwiftPM refuses a package that depends on one with a higher minimum version than its own. Most libraries declare a lower one, and such a library needs a fork of its own before it can stand beside this one there. Linux has no such limit.
+
 Name the branch `main`: there are no version tags until rule.codes' packages have theirs. It builds with Swift 6.4 for Linux and for macOS, iOS, tvOS, watchOS and visionOS 27. No rule.codes package depends on this one.
 
 The copy of Percentage's tests in this repository expects what Percentage 3.0.0's tests expect. It imports CoreGraphics and SwiftUI only where they exist, and leaves out the test of the SwiftUI overloads where SwiftUI does not exist, so that it compiles on Linux.
