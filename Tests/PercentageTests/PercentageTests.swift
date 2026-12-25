@@ -1,7 +1,11 @@
 import Testing
 import Foundation
+#if canImport(CoreGraphics)
 import CoreGraphics
+#endif
+#if canImport(SwiftUI)
 import SwiftUI
+#endif
 @testable import Percentage
 
 struct PercentageTests {
@@ -588,6 +592,7 @@ struct PercentageTests {
 		#expect(set.count == 2) // p1 and p2 should be considered equal
 	}
 
+	#if canImport(SwiftUI)
 	@MainActor
 	@Test
 	func swiftUIOverloads() {
@@ -610,6 +615,7 @@ struct PercentageTests {
 			_ = style
 		}
 	}
+	#endif
 
 	#if canImport(AppKit) && !targetEnvironment(macCatalyst)
 	@Test

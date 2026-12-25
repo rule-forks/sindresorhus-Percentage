@@ -1,25 +1,51 @@
-// swift-tools-version:6.1
+// swift-tools-version: 6.4
+
 import PackageDescription
 
 let package = Package(
-	name: "Percentage",
-	products: [
-		.library(
-			name: "Percentage",
-			targets: [
-				"Percentage"
-			]
-		)
-	],
-	targets: [
-		.target(
-			name: "Percentage"
-		),
-		.testTarget(
-			name: "PercentageTests",
-			dependencies: [
-				"Percentage"
-			]
-		)
-	]
+    name: "sindresorhus-Percentage",
+    platforms: [
+        .macOS(.v27),
+        .iOS(.v27),
+        .tvOS(.v27),
+        .watchOS(.v27),
+        .visionOS(.v27),
+    ],
+    products: [
+        .library(name: "Percentage", targets: ["Percentage"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/rule-codes/percent", branch: "main")
+    ],
+    targets: [
+        .target(
+            name: "Percentage",
+            dependencies: [
+                .product(name: "Percent", package: "percent")
+            ]
+        ),
+        .testTarget(
+            name: "PercentageTests",
+            dependencies: [.target(name: "Percentage")]
+        ),
+        .testTarget(
+            name: "Percentage Fork Tests",
+            dependencies: [.target(name: "Percentage")]
+        ),
+    ],
+    swiftLanguageModes: [.v6]
 )
+
+for target in package.targets where ![.system, .binary, .plugin, .macro, .test].contains(target.type) {
+    target.swiftSettings =
+        (target.swiftSettings ?? []) + [
+            .strictMemorySafety(),
+            .enableUpcomingFeature("ExistentialAny"),
+            .enableUpcomingFeature("InternalImportsByDefault"),
+            .enableUpcomingFeature("MemberImportVisibility"),
+            .enableUpcomingFeature("NonisolatedNonsendingByDefault"),
+            .enableUpcomingFeature("InferIsolatedConformances"),
+            .enableExperimentalFeature("Lifetimes"),
+            .treatAllWarnings(as: .error),
+        ]
+}
