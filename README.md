@@ -56,7 +56,6 @@ The operators for two percentages are declared here outside the type, over the p
 - added `Percentage.Operand`: what those two operators take
 - added `Percentage.Operand.fraction`: what those two operators read
 - added `Percentage`: conforms to `Percentage.Operand`
-- compile `Tests/PercentageTests/PercentageTests.swift` on Linux: Percentage's tests import CoreGraphics, which Linux does not have, so Percentage 3.0.0 does not compile them there either
 
 ## License
 
