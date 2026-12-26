@@ -23,7 +23,11 @@ public struct Percentage: Hashable, Codable, Sendable {
 
 extension Percentage {
     public static func random(in range: ClosedRange<Self>) -> Self {
-        self.init(Percent.random(in: range.lowerBound.value...range.upperBound.value))
+        do throws(Percent.Error) {
+            return self.init(try Percent.random(in: range.lowerBound.value...range.upperBound.value))
+        } catch {
+            preconditionFailure("a range without a finite width has no uniform distribution")
+        }
     }
 
     public static func from(
